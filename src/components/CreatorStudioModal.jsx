@@ -129,9 +129,9 @@ function buildGrilledPuzzles(stars, grillAnswers, recipientName) {
 
 /**
  * Resizes and compresses an uploaded image file into a JPEG Data URL
- * so multiple real photos fit comfortably in browser localStorage.
+ * so multiple real photos fit comfortably in browser storage and Firestore (< 1 MiB).
  */
-function compressImageToDataUrl(file, maxSize = 900, quality = 0.82) {
+function compressImageToDataUrl(file, maxSize = 720, quality = 0.72) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Failed to read image file'));
