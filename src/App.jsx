@@ -14,6 +14,7 @@ import OpenWhenLetterModal from './components/OpenWhenLetterModal';
 import CakeFinaleModal from './components/CakeFinaleModal';
 import VinylPlaylistModal from './components/VinylPlaylistBar';
 import CreatorStudioModal from './components/CreatorStudioModal';
+import { loadUniverseFromCloud } from './utils/firebaseStore';
 
 const STORAGE_KEY = 'bday_universe_timeline_v3';
 
@@ -78,6 +79,28 @@ export default function App() {
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cloudId = params.get('u');
+    if (!cloudId) return;
+    let cancelled = false;
+    loadUniverseFromCloud(cloudId)
+      .then((cloudData) => {
+        if (!cancelled && cloudData && Array.isArray(cloudData.stars)) {
+          setUniverseData((prev) => ({
+            ...prev,
+            ...cloudData,
+          }));
+        }
+      })
+      .catch(() => {
+        // Offline or Firestore unavailable: keep localStorage/sample fallback
+      });
+    return () => {
+      cancelled = true;
     };
   }, []);
 

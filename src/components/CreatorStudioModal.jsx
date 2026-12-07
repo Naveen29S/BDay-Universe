@@ -19,6 +19,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { deleteTrackAudio, saveTrackAudio } from '../utils/audioStore';
+import { saveUniverseToCloud } from '../utils/firebaseStore';
 
 const GRILL_PROMPTS = [
   {
@@ -1804,6 +1805,37 @@ export default function CreatorStudioModal({
               </div>
             </div>
           )}
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300/25 bg-slate-900/70 px-4 py-3">
+            <div>
+              <p className="text-xs font-semibold text-amber-200">
+                Save &amp; Share Across Devices (Firebase Firestore)
+              </p>
+              <p className="text-[11px] text-slate-400">
+                Publish your customized galaxy to get a shareable link that loads on any phone or browser.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-testid="publish-cloud-btn"
+              onClick={async () => {
+                try {
+                  const id = await saveUniverseToCloud(data);
+                  const url = `${window.location.origin}${window.location.pathname}?u=${id}`;
+                  await navigator.clipboard?.writeText(url).catch(() => {});
+                  window.alert(`Saved to Firebase! Shareable link copied:\n${url}`);
+                } catch (err) {
+                  window.alert(
+                    `Could not save to Firestore yet (${err?.message || 'enable Firestore API in Firebase Console'}).`
+                  );
+                }
+              }}
+              className="glass-btn-gold inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-amber-50"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Save &amp; Copy Share Link</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

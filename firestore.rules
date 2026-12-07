@@ -1,0 +1,42 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny all reads and writes across all collections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Domain validator for universes/{universeId}
+    function isValidUniverse(doc) {
+      return doc.keys().hasAll(['data', 'editKeyHash', 'createdAt', 'updatedAt'])
+        && doc.keys().hasOnly(['data', 'editKeyHash', 'createdAt', 'updatedAt'])
+        && doc.data is map
+        && doc.editKeyHash is string
+        && doc.editKeyHash.size() > 0
+        && doc.editKeyHash.size() <= 128
+        && doc.createdAt is timestamp
+        && doc.updatedAt is timestamp;
+    }
+
+    match /universes/{universeId} {
+      // Allow reading a single universe by its unguessable ID.
+      allow get: if true;
+
+      // Deny listing to prevent enumeration of private birthday constellations.
+      allow list: if false;
+
+      // Allow creating a new universe with valid schema and editKeyHash.
+      allow create: if isValidUniverse(request.resource.data);
+
+      // Allow updating only if schema is valid, editKeyHash matches, and createdAt is immutable.
+      allow update: if isValidUniverse(request.resource.data)
+        && request.resource.data.editKeyHash == resource.data.editKeyHash
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // Deny deletes.
+      allow delete: if false;
+    }
+  }
+}
