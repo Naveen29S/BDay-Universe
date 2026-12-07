@@ -1,0 +1,236 @@
+/**
+ * ============================================================================
+ *  BIRTHDAY UNIVERSE — SAMPLE / EXAMPLE TEMPLATE DATA & PUZZLE CONFIG
+ * ============================================================================
+ *  This file provides ready-to-preview sample/example content for the project.
+ *  Replace names, secret unlock keys, photos, letters, songs, and coupons
+ *  for your own recipient anytime inside Creator Studio!
+ * ============================================================================
+ */
+
+export const constellationData = {
+  recipientName: 'Starlight',
+  senderName: 'Creator',
+  creatorPhone: '',
+  universeTitle: 'Birthday Universe ✨',
+  universeSubtitle: 'Sample birthday template — solve each star’s puzzle or customize in Creator Studio',
+
+  gateConfig: {
+    badge: 'Sample Template • 2026',
+    title: 'A Galaxy Written for You (Sample)',
+    subtitle:
+      'Before the stars align, enter the sample unlock key (editable in Creator Studio).',
+    question: 'What sample magic word unlocks tonight’s sky?',
+    placeholder: 'Type sample key (e.g. starlight)...',
+    acceptedAnswers: ['starlight', 'birthday', '1128', 'forever'],
+    hint: 'Sample unlock key: "starlight" or "birthday" — replace this in Creator Studio.',
+  },
+
+  stars: [
+    {
+      id: 'star-first-spark',
+      type: 'memory',
+      x: 16,
+      y: 30,
+      starLabel: 'First Spark',
+      puzzleEnabled: true,
+      puzzleQuestion: 'In one word, what did our very first conversation create?',
+      puzzleAnswers: ['spark', 'magic', 'us', 'love', 'first spark'],
+      puzzleHint: 'Hint: Look at this star’s title — "First _____"',
+      date: 'Chapter 01 • The Beginning',
+      location: 'Where Time Slowed Down',
+      caption: 'The moment everything changed',
+      imageUrl: '',
+      artworkVariant: 'sunset',
+      backTitle: 'Still My Favorite Day',
+      story:
+        'I still remember how effortlessly you smiled and how fast the hours disappeared. I didn’t know it right away, but that single conversation quietly became the start of my favorite chapter in life.',
+      songNote: 'Soundtrack vibe: Soft acoustic & city lights',
+    },
+    {
+      id: 'star-open-miss',
+      type: 'letter',
+      x: 36,
+      y: 17,
+      starLabel: 'Starlight Envelope I',
+      puzzleEnabled: true,
+      puzzleQuestion: 'When the sky feels quiet and we are apart, what do I always send you first?',
+      puzzleAnswers: ['hug', 'smile', 'love', 'star', 'miss you', 'text'],
+      puzzleHint: 'Hint: A warm "hug" or "miss you" (customizable in Creator Studio!)',
+      prompt: 'Open when you miss me',
+      sealText: '★',
+      salutation: 'My dearest Starlight,',
+      letterBody: [
+        'If you’re opening this star on a quiet evening or a busy afternoon when we’re apart, take a deep breath and look up at the same sky.',
+        'No matter the distance or the clock, you are always the very first thought I wake up with and the warmest part of my day.',
+        'Count the stars, save me a hug, and remember I’m already looking forward to the next second I get to see your smile.',
+      ],
+      signOff: 'Always right beside you',
+    },
+    {
+      id: 'star-late-talks',
+      type: 'memory',
+      x: 66,
+      y: 18,
+      starLabel: 'Midnight Laughs',
+      puzzleEnabled: true,
+      puzzleQuestion: 'What time of night do our funniest talks always seem to happen?',
+      puzzleAnswers: ['midnight', '2am', '2:14', 'night', 'late night'],
+      puzzleHint: 'Hint: Think "midnight" or "night"',
+      date: 'Chapter 03 • 2:14 AM',
+      location: 'Under Half-Asleep Stars',
+      caption: 'Laughing over nothing at all',
+      imageUrl: '',
+      artworkVariant: 'midnight',
+      backTitle: 'My Favorite Sound',
+      story:
+        'We had a hundred reasons to go to sleep, and yet we kept talking until the world felt completely ours. Your laugh is still the easiest way to turn any ordinary night into magic.',
+      songNote: 'Soundtrack vibe: Lo-fi rain & warm tea',
+    },
+    {
+      id: 'star-open-smile',
+      type: 'letter',
+      x: 84,
+      y: 42,
+      starLabel: 'Starlight Envelope II',
+      puzzleEnabled: true,
+      puzzleQuestion: 'What is the easiest thing on your face that makes my whole day better?',
+      puzzleAnswers: ['smile', 'laugh', 'eyes', 'grin'],
+      puzzleHint: 'Hint: Your "smile"',
+      prompt: 'Open when you need a smile',
+      sealText: '✨',
+      salutation: 'Hey sunshine,',
+      letterBody: [
+        'If today felt heavy, let this star remind you of something true: you make every room softer, brighter, and funnier just by walking into it.',
+        'Remember how we can turn even the silliest detour or inside joke into a story we retell for weeks? Consider this your official permission to drop everything, grab your favorite snack, and let me spoil you soon.',
+      ],
+      signOff: 'Your #1 fan',
+    },
+    {
+      id: 'star-favorite-date',
+      type: 'memory',
+      x: 77,
+      y: 74,
+      starLabel: 'Golden Hour',
+      puzzleEnabled: true,
+      puzzleQuestion: 'Which glowing hour of the sky matches our favorite slow walk together?',
+      puzzleAnswers: ['golden hour', 'golden', 'sunset', 'evening'],
+      puzzleHint: 'Hint: "Golden hour" or "sunset"',
+      date: 'Chapter 05 • Our Escape',
+      location: 'Chasing Golden Skies',
+      caption: 'Walking slow, holding hands',
+      imageUrl: '',
+      artworkVariant: 'aurora',
+      backTitle: 'Anywhere With You',
+      story:
+        'It wasn’t about the fancy plans—it was how natural it felt just walking side by side, sharing headphones and stealing glances whenever you thought I wasn’t looking.',
+      songNote: 'Soundtrack vibe: Golden hour indie pop',
+    },
+    {
+      id: 'star-open-proud',
+      type: 'letter',
+      x: 48,
+      y: 82,
+      starLabel: 'Starlight Envelope III',
+      puzzleEnabled: true,
+      puzzleQuestion: 'Who is the strongest, brightest person in this entire galaxy?',
+      puzzleAnswers: ['starlight', 'me', 'you', 'myself'],
+      puzzleHint: 'Hint: Type the sample recipient name ("starlight") or "me"',
+      prompt: 'Open when you forget how amazing you are',
+      sealText: '26',
+      salutation: 'To the strongest girl I know,',
+      letterBody: [
+        'Every single day I get to watch you chase your dreams, care deeply for the people around you, and keep going with grace even when things get tough.',
+        'If you ever forget how brilliant, capable, and deeply loved you are, come back to this star and borrow my eyes for a minute.',
+      ],
+      signOff: 'So proud of you, always',
+    },
+    {
+      id: 'star-little-things',
+      type: 'memory',
+      x: 19,
+      y: 68,
+      starLabel: 'Little Things',
+      puzzleEnabled: true,
+      puzzleQuestion: 'What do we always grab together on our spontaneous little runs?',
+      puzzleAnswers: ['coffee', 'tea', 'chai', 'ice cream', 'snacks'],
+      puzzleHint: 'Hint: Try "coffee" (or customize this in Creator Studio!)',
+      date: 'Chapter 07 • Every Day',
+      location: 'Right Here',
+      caption: 'Coffee runs & random voice notes',
+      imageUrl: '',
+      artworkVariant: 'rose',
+      backTitle: 'Why I Love You',
+      story:
+        'It’s the tiny habits: the way your eyes light up when you tell a story, the random photos you send me during your day, and how safe everything feels whenever we’re together.',
+      songNote: 'Soundtrack vibe: Warm piano & heartbeat',
+    },
+  ],
+
+  finaleConfig: {
+    x: 50,
+    y: 49,
+    starLabel: 'Birthday Supernova',
+    lockedMessage: 'Solve star puzzles to reveal chapters, then drag in timeline order to ignite the Supernova',
+    unlockedBadge: 'Timeline Complete • Ignite Your Birthday Supernova!',
+    cakeTitle: 'Happy Birthday, Starlight!',
+    cakeSubtitle: 'Tap the candles, or turn on your mic & SHOUT LOUD to blow them out!',
+    candleCount: 5,
+    revealHeadline: 'To Another Year of Joy ✨',
+    revealMessage: [
+      'Happy Birthday, Starlight! Thank you for filling this sample constellation with warmth, laughter, and a thousand little moments worth keeping forever.',
+      'May this year bring you every dream you’ve been quietly wishing for—and I promise to be right there cheering for you through every single one of them.',
+    ],
+    giftCard: {
+      eyebrow: 'Your Real-World Birthday Surprise',
+      title: 'A Mystery Birthday Date & Gift Awaits',
+      details:
+        'Pack your prettiest smile—your real surprise is waiting for you tonight. Show me this starlight pass to claim it!',
+      passCode: 'BDAY-2K26-WISH',
+    },
+  },
+
+  countdownConfig: {
+    enabled: true,
+    targetIso: '2026-12-07T00:00:00',
+    lockScope: 'finale', // 'finale' seals Birthday Supernova until target time; 'sky' seals entire sky
+    title: 'Sealed Until Birthday Midnight',
+    message:
+      'Your memories are ready to explore, while the Birthday Supernova stays sealed until the clock strikes midnight.',
+  },
+
+  playlist: [
+    {
+      id: 'song-forever',
+      title: 'Forever',
+      artist: 'Our Default Song',
+      note: 'Plays automatically as your birthday galaxy opens',
+      audioUrl: '/music/forever.m4a',
+      hasLocalAudio: false,
+    },
+    {
+      id: 'song-i-love-you-so',
+      title: 'I Love You So',
+      artist: 'The Walters',
+      note: 'Just for you',
+      audioUrl: '/music/The%20Walters%20--%20I%20Love%20You%20So.mp3',
+      hasLocalAudio: false,
+    },
+    {
+      id: 'song-last-dance',
+      title: 'Last Dance (EndGame)',
+      artist: 'Captain America & Peggy Carter',
+      note: 'Slow dance under the stars',
+      audioUrl: '/music/Captain%20America%20and%20Peggy%20Carter%20Last%20Dance%20Avengers%20EndGame.mp3',
+      hasLocalAudio: false,
+    },
+    {
+      id: 'song-hopelessly-devoted',
+      title: 'Hopelessly Devoted To You',
+      artist: 'Olivia Newton-John (Instrumental)',
+      note: 'Timeless classic',
+      audioUrl: '/music/Hopelessly%20Devoted%20To%20You%20(Made%20Popular%20By%20Olivia%20Newton-John)%20(Karaoke%20Version).mp3',
+      hasLocalAudio: false,
+    },
+  ],
+};
